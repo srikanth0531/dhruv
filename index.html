@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ⚡ Scroll fix applied here */
+html, body { 
+  height:auto;          /* changed from 100vh */
+  overflow-x:hidden;    /* hide horizontal overflow */
+  overflow-y:auto;      /* allow vertical scroll */
+  font-family:'Arial', sans-serif; 
+  text-align:center;
+}
+
+/* keep all your existing styles as-is */
+.top-message {
+  width:100%; text-align:center; padding:15px 10px; background:#ff99cc;
+  color:white; font-size:18px; font-weight:bold; position:sticky; top:0; z-index:10;
+}
+
+.content { min-height: 100vh; padding:120px 20px; display:flex; flex-direction:column; align-items:center; }
+.content h1, .content p { color:#d63384; }
+.content h1 { font-size:28px; margin-bottom:20px; }
+.content p { font-size:20px; line-height:1.5; margin-bottom:20px; }
+
+.photos { display:flex; justify-content:center; gap:20px; margin:30px 0; flex-wrap:wrap; opacity:0; }
+.photos img { width:140px; height:140px; object-fit:cover; border-radius:50%; border:3px solid #ff99cc; opacity:0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease; }
+
+.btn-container { margin:20px 0; display:none; gap:20px; }
+.btn-container button { padding:12px 25px; font-size:18px; border-radius:10px; border:none; cursor:pointer; color:white; }
+.yes { background:#ff66a3; }
+.no { background:#aaa; }
+
+.hearts { position:relative; width:100%; height:300px; margin-top:50px; pointer-events:none; }
+.heart { position:absolute; font-size:24px; animation: floatUp linear forwards; }
+@keyframes floatUp { 0% { transform: translateY(0); opacity:1; } 100% { transform: translateY(-300px); opacity:0; } }
+
+@media(max-width:500px){
+  .photos img { width:100px; height:100px; }
+  .content h1 { font-size:24px; }
+  .content p { font-size:18px; }
+  .btn-container button { font-size:16px; padding:10px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-message">💖 Anniversary Surprise 💖</div>
+
+<div class="content">
+  <p id="step-text">To my dearest Akhila, every moment with you is magical. 🥰</p>
+  
+  <button id="nextBtn" style="padding:12px 25px; font-size:18px; border-radius:10px; background:#ff66a3; color:white; border:none; cursor:pointer;">Click to continue 💖</button>
+
+  <div class="btn-container" id="btnContainer">
+    <button class="yes" id="yesBtn">Yes 💕</button>
+    <button class="no" id="noBtn">No 😅</button>
+  </div>
+
+  <div class="photos" id="photos">
+    <img src="./akhila.jpg" alt="Srikanth & Akhila">
+    <img src="./son.jpg" alt="Dhruv">
+  </div>
+
+  <div class="hearts"></div>
+</div>
+
+<script>
+const stepText = document.getElementById('step-text');
+const nextBtn = document.getElementById('nextBtn');
+const btnContainer = document.getElementById('btnContainer');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const photos = document.getElementById('photos');
+const heartsContainer = document.querySelector('.hearts');
+
+// Step 1 -> Step 2
+nextBtn.addEventListener('click', () => {
+  stepText.textContent = "Akhila, are you looking for something special? 💖";
+  nextBtn.style.display = 'none';
+  btnContainer.style.display = 'flex';
+});
+
+// No button moves away
+noBtn.addEventListener('mouseover', () => {
+  const x = Math.random() * 60 + 20;
+  const y = Math.random() * 60 + 20;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Yes button: show photos + fade-in
+yesBtn.addEventListener('click', () => {
+  stepText.textContent = "🎉 Happy Anniversary! 🎉 Here is our lovely family:";
+  btnContainer.style.display = 'none';
+  photos.style.display = 'flex';
+
+  const imgs = photos.querySelectorAll('img');
+  imgs.forEach((img, i) => {
+    setTimeout(() => {
+      img.style.opacity = 1;
+      img.style.transform = 'translateY(0)';
+    }, i * 700);
+  });
+});
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+  heart.innerText = '💖';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
